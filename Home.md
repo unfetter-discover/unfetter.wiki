@@ -5,3 +5,5 @@ The Unfetter repo for the Unfetter Discover GitHub organization houses the main 
 # Running Unfetter Discover for developers
 
 # Testing Unfetter Discover
+
+# The Unfetter Team's Dev Process
