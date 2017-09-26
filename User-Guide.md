@@ -20,7 +20,7 @@ Clicking the Assessments link at the top of the page brings you to the Assessmen
 
 When you first start Unfetter Discover, three assessments have already been created.  First, look at the Assessment Summary page by clicking the ![Summary](images/assessment-summary-icon.png) icon for the "Mitigations Assessment Demonstration".
 
-![Assessment Summary](https://iadgov.github.io/unfetter/images/assessment-summary.png){:width="700px"}
+![Assessment Summary](https://iadgov.github.io/unfetter/images/assessment-summary.png)
 
 This summary provides you an overview of provides an overview of your assessment.  The "Assessment Report Overview" gives you a high-level risk score, and identifies the items you identified as the highest risk.
 
@@ -29,7 +29,7 @@ The charts themselves show you related ATT&CK data or your Mitigations, Sensors,
 Returning to the Assessments List page above (https://localhost/#/assessments), let's see how you create a new assessment.  The Assessment Create buttons ![Assessment Create](https://iadgov.github.io/unfetter/images/assessment-create-buttons.png) let you create an assessment based on Mitigations, Indicators/Analytics or Sensors.  The Mitigations, Indicators, and Sensors have to already be loaded into Unfetter, we will talk about that later.
 
 Clicking the Assess Mitigations button brings you to the Assessment Creation page.
-![Assessment Create](https://iadgov.github.io/unfetter/images/assessment-create.png){:width="700px"}
+![Assessment Create](https://iadgov.github.io/unfetter/images/assessment-create.png)
 
 For Mitigations, there are four questions for each Mitigation.  Answer the questions and clicking next takes you to the next group of questions.  The number of Mitigations, Sensors or Indicators is depended on what is loaded into Unfetter.  At the end of the assessment, you will see a screen to enter a title and description.  Clicking save will save the whole assessment.
 
@@ -50,8 +50,7 @@ The pie graphs on the left-hand side provide a graphical representation of the R
 
 Let's click the "collection" link in the leftmost column, which will expand the Collection Kill Chain into all the specific MITRE ATT&CK Patterns.
 
-![Assessment Dashboard Details](https://iadgov.github.io/unfetter/images/assessment-dashboard-detail.png){:width="700px"}
-
+![Assessment Dashboard Details](https://iadgov.github.io/unfetter/images/assessment-dashboard-detail.png)
 The leftmost column has stayed the same.  The middle column shows all the ATTACK Patterns that are part of the Collection kill chain.  The group under "Phase Collection" is those that have related Mitigations that were assessed.  Those under "unassessed attack patterns" do not have Mitigations.
 
 The rightmost column describes the details of a particular ATTACK Pattern.  Clicking anything in the middle column will give you the details in the right column. The right column shows the details of the Attack Pattern including its assessed Risk level and the list of Mitigations related to that Attack Pattern. 
@@ -63,28 +62,28 @@ The Intrusion Set Dashboard is designed to show which MITRE ATT&CK Patterns are 
 
 The Intrusion Set Dashboard lists all of the intrusion sets that are in the Unfetter Discover system, and their associated Attack Patterns.  The Intrusion Set Dashboard allows users to select one or more Intrusion Sets to see what Attack Patterns they have reportedly used.  
 
-![Assessment Dashboard Details](https://iadgov.github.io/unfetter/images/intrusion-set-dashboard.png){:width="700px"}
+![Assessment Dashboard Details](https://iadgov.github.io/unfetter/images/intrusion-set-dashboard.png)
 
 Selecting up to 5 Intrusion Sets on the left will display, in the columns of boxes, which attack patterns they have reported on using.  At the top page, there is a link to the "Critical Security Controls (CSC)".  Clicking this will show the Mitigations that will mitigate the Attack Patterns that these Intrusion Sets have used.
 
 ## Entering in the Data
 Unfetter Discover's backend system exchanges data from the [STIX 2.0](https://oasis-open.github.io/cti-documentation/) language.  Unfetter Discover attempts to implement the STIX 2.0 data objects as closely as possible, adding to them only when necessary.  At the top of Unfetter Discover, there is a menu for STIX.
 
-![STIX Menu](https://iadgov.github.io/unfetter/images/stix-menu.png){:width="700px"}
+![STIX Menu](https://iadgov.github.io/unfetter/images/stix-menu.png)
 
 From there, any of the STIX Data that Unfetter Discover uses can be manipulated.  Out of the box, Unfetter Discover employs a small amount of data to get started.  You will want to add your own.
 
 Selecting Indicators from the menu will let you add, edit or delete all the Indicators
 
-![STIX Menu](https://iadgov.github.io/unfetter/images/indicator-list.png){:width="700px"}
+![STIX Menu](https://iadgov.github.io/unfetter/images/indicator-list.png)
 
 A new Indicator can be created by clicking on the New button.  Clicking the title of each Indicator will bring you to the indicator display page.
 
-![STIX Menu](https://iadgov.github.io/unfetter/images/indicator-display.png){:width="700px"}.
+![STIX Menu](https://iadgov.github.io/unfetter/images/indicator-display.png).
 
 The Edit button will allow you to Edit the Indicator, changing any value, selecting new kill chains, and adding new external references.
 
-![STIX Menu](https://iadgov.github.io/unfetter/images/indicator-edit.png){:width="700px"}.
+![STIX Menu](https://iadgov.github.io/unfetter/images/indicator-edit.png).
 
 All STIX data can be changed using these screens.
 
