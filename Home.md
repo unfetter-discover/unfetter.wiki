@@ -27,6 +27,7 @@ You should see output on the command line as well as Chrome should open a new wi
 # The Unfetter Team's Dev Process
 The Unfetter team uses a feature branch and pull request model for development
 
+## For internal developers
 * create a Github issue in [unfetter-discover/unfetter](https://github.com/unfetter-discover/unfetter/issues)
 * from the latest `develop` branch, checkout a new feature branch. Prefix the branch with an `issue-`
 >
@@ -55,4 +56,7 @@ The Unfetter team uses a feature branch and pull request model for development
     npm run lint
     npm run test
     npm run build:aot:prod # ui only
-* Open a Pull Request in the respective project.  Be sure to select `develop` as the base branch, and you the `issue-<num>` as the other branch. 
+* Open a Pull Request in the respective project.  Be sure to select `develop` as the base branch, and you the `issue-<num>` as the other branch.
+
+## For external developers
+External developers use a Git fork vs. Git branch model.  Notes coming soon...
