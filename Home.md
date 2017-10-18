@@ -56,7 +56,7 @@ The Unfetter team uses a feature branch and pull request model for development
     npm run lint
     npm run test
     npm run build:aot:prod # ui only
-* Open a Pull Request in the respective project. [ui](https://github.com/unfetter-discover/unfetter-ui/compare) [store](https://github.com/unfetter-discover/unfetter-store/compare), [unfetter](https://github.com/unfetter-discover/unfetter/compare) Be sure to select `develop` as the base branch `issue-<num>` as the compare branch. 
+* Open a Pull Request in the respective project. ie; [ui](https://github.com/unfetter-discover/unfetter-ui/compare) [store](https://github.com/unfetter-discover/unfetter-store/compare), [unfetter](https://github.com/unfetter-discover/unfetter/compare) Be sure to select `develop` as the base branch and `issue-<num>` as the compare branch. 
 
 ## For external developers
 External developers use a Git fork vs. Git branch model.  Notes coming soon...
