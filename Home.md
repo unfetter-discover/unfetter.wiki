@@ -29,11 +29,12 @@ The Unfetter team uses a feature branch and pull request model for development
 
 ## For internal developers
 * Create a Github issue in [unfetter-discover/unfetter](https://github.com/unfetter-discover/unfetter/issues)
-* From the latest `develop` branch, checkout a new feature branch. Prefix the branch with an `issue-`
+* From the latest `develop` branch, checkout a new feature branch. Prefix the branch with an `issue-` or just give the branch a descriptive name.
+
 >
     git checkout develop
     git fetch --all -p && git pull
-    git checkout -b issue-346
+    git checkout -b issue-000
 * Edit your files, add them to the index and commit them as you normally would.  When adding a commit message you can specify the issue number.
 >
     git add .
@@ -48,8 +49,8 @@ The Unfetter team uses a feature branch and pull request model for development
     git push [-f]
 * Push your files to the remote origin
 >
-    git status
-    git push
+   git push --set-upstream origin <issue-000>
+
 * Check lint and tests
 >
     npm run lint
