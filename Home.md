@@ -25,4 +25,34 @@ For the UI, we have Angular Jasmine Unit tests, run with Karma.  The tests are w
 You should see output on the command line as well as Chrome should open a new window.
 
 # The Unfetter Team's Dev Process
-The Unfetter team uses a feature branch and Pull request model for development
+The Unfetter team uses a feature branch and pull request model for development
+
+* create a Github issue in [unfetter-discover/unfetter](https://github.com/unfetter-discover/unfetter/issues)
+* from the latest `develop` branch, checkout a new feature branch. Prefix the branch with an `issue-`
+>
+    git checkout develop
+    git fetch --all -p && git pull
+    git checkout -b issue-346
+* Edit your files, add them to the index and commit them as you normally would.  When adding a commit message you can specify the issue number.
+>
+    git add .
+    git commit -m "unfetter-discover/unfetter#<issue-num>"
+
+* Push your files to the remote origin
+>
+    git status
+    git push
+* Optionally, rebase against the latest develop branch
+>
+    git checkout develop
+    git fetch --all -p && git pull
+    git checkout -
+    git rebase develop
+    git status
+    git push [-f]
+* Check lint and tests
+>
+    npm run lint
+    npm run test
+    npm run build:aot:prod # ui only
+* Open a Pull Request in the respective project.  Be sure to select `develop` as the base branch, and you the `issue-<num>` as the other branch. 
