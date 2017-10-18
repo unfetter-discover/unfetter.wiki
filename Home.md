@@ -17,7 +17,7 @@ For the API, we have Swagger Unit test,
     npm run test
 
 
-For the UI, we have Angular Jasmine Unit tests, run with Karma.  The tests are written in the <component>.spec.ts files.  Simply add a new file with this convention to have your tests picked.
+For the UI, we have Angular Jasmine Unit tests, run with Karma.  The tests are written in the <component>.spec.ts files.  Simply add a new file with this convention to have your tests picked up.
 
     cd unfetter-discover/unfetter-ui
     npm run test
@@ -56,7 +56,7 @@ The Unfetter team uses a feature branch and pull request model for development
     npm run lint
     npm run test
     npm run build:aot:prod # ui only
-* Open a Pull Request in the respective project.  Be sure to select `develop` as the base branch, and you the `issue-<num>` as the other branch.
+* Open a Pull Request in the respective project.  Be sure to select `develop` as the base branch `issue-<num>` as the compare branch.
 
 ## For external developers
 External developers use a Git fork vs. Git branch model.  Notes coming soon...
