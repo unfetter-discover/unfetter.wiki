@@ -39,6 +39,9 @@ The Unfetter team uses a feature branch and pull request model for development
 >
     git add .
     git commit -m "unfetter-discover/unfetter#<issue-num>"
+* Push your files to the remote origin
+>
+    git push --set-upstream origin issue-000
 * Optionally, rebase against the latest develop branch
 >
     git checkout develop
@@ -47,10 +50,6 @@ The Unfetter team uses a feature branch and pull request model for development
     git rebase develop
     git status
     git push [-f]
-* Push your files to the remote origin
->
-   git push --set-upstream origin <issue-000>
-
 * Check lint and tests
 >
     npm run lint
