@@ -1,5 +1,19 @@
 # Configuring Unfetter for Github-based UAC
 
+### Overview
+
+Outline of the process described below:
+1. Register a GitHub application
+2. Run the configuration script to get the application running
+3. Sign into the UI using GitHub and complete registration
+4. Use the script to promote a user to admin
+5. Complete further user approvals through the admin dashboard
+
+Requirements:
+* Unfetter & Docker installed (note, the unfetter-discover-api will not run correctly before these configurations are complete)
+* python 2
+* pip or another python package manager that can install PyMongo
+
 ### Registering GitHub OAuth Application
 
 Register a GitHub OAuth application here:
