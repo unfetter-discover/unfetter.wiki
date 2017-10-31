@@ -60,8 +60,10 @@ GitHub UAC is built on top of OAuth2, and OAuth2 requires special handling for p
 
 To configure Unfetter to run properly when deployed behind a proxy, you can set the proxy's URL in the docker-compose file you're using.  This is under the `environment:` for `unfetter-discover-api:`.
 
-```# If deployed in a proxy, add the proxy's URL here
-- HTTPS_PROXY_URL=```
+```
+# If deployed in a proxy, add the proxy's URL here
+- HTTPS_PROXY_URL=
+```
 
 Please note that setting this variable when not behind a proxy will cause errors.
 
