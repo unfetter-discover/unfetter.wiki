@@ -73,7 +73,7 @@ The first time a user signs into Unfetter through GitHub, he/she will be routed 
 
 ### User Approval (First User)
 
-There is a python 2 script to handle user approval and role promotion at `unfetter-store/unfetter-utils/user_promotion_tool.py`.  This scripts requires an additional python package, `PyMongo`.  This may be installed via pip using `pip install -r requirements.txt` from the `unfetter-store/unfetter-utils` directory; note, you may install `PyMongo` however you wish.
+There is a python 2 script to handle user approval and role promotion at `unfetter-store/unfetter-utils/user_promotion_tool.py`.  This scripts requires an additional python package, `PyMongo`.  This may be installed via pip using `pip install -r requirements.txt` from the `unfetter-store/unfetter-utils` directory; any other method to install PyMongo will also work.
 
 This script is intended only to be used *after* a user has registered.
 
