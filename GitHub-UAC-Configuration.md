@@ -5,7 +5,7 @@
 Outline of the process described below:
 1. Register a GitHub application
 2. Run the configuration script to get the application running
----2b. If behind proxy, apply appropriate configurations
+2b. If behind proxy, apply appropriate configurations
 3. Sign into the UI using GitHub and complete registration
 4. Use the script to promote a user to admin
 5. Complete further user approvals through the admin dashboard
