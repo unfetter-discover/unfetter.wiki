@@ -5,6 +5,7 @@
 Outline of the process described below:
 1. Register a GitHub application
 2. Run the configuration script to get the application running
+---2b. If behind proxy, apply appropriate configurations
 3. Sign into the UI using GitHub and complete registration
 4. Use the script to promote a user to admin
 5. Complete further user approvals through the admin dashboard
@@ -50,6 +51,19 @@ The relevant configuration will be stored at `unfetter-store/unfetter-discover-a
 ```
 
 There is a python 2 script to assist in the creation of this file at `unfetter-store/unfetter-utils/api_configuration_tool.py`.  Execute this file via `python api_configuration_tool.py`.  This will require python 2, but does not require any additional packages.
+
+### Configuring Unfetter for HTTPS Proxies
+
+_Note: This is relevant to situations where the Unfetter server/API is deployed in an environment with a proxy, not the clients._
+
+GitHub UAC is built on top of OAuth2, and OAuth2 requires special handling for proxies.
+
+To configure Unfetter to run properly when deployed behind a proxy, you can set the proxy's URL in the docker-compose file you're using.  This is under the `environment:` for `unfetter-discover-api:`.
+
+```# If deployed in a proxy, add the proxy's URL here
+- HTTPS_PROXY_URL=```
+
+Please note that setting this variable when not behind a proxy will cause errors.
 
 ### User Flow
 
