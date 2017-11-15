@@ -54,8 +54,23 @@ Default run mode: DEMO
 
 Description: This mode will build Unfetter from source.  The UI will be precompiled and served through nginx.  The API will be deployed in a cluster with PM2.  This is the ideal run mode for multi user setups.
 
----
-
 ## Run Modes
 
+Run modes are set in the docker-compose yaml file that's used to build the application.  To change run mode, all instances of the variable in the yaml file must be edited to the desired mode.
 
+```# Options: UAC, TEST, DEMO
+- RUN_MODE=DEMO```
+
+### DEMO
+
+This mode requires the least configuration.  A hidden mock user will be created but functionality of user-related features is not guaranteed.  Various sections of the web site will be blocked off in this run mode.
+
+### UAC
+
+This mode enabled UAC through GitHub OAuth.  This mode -requires- various configurations to made before the application will run.
+
+For more information, see: [Unfetter UAC Guide](https://github.com/unfetter-discover/unfetter/wiki/GitHub-UAC-Configuration)
+
+### TEST
+
+The TEST mode is for Unfetter developers only.  The unit tests currently using this mode do not require any changes to the docker-compose file, as the tests will set the mode themselves.
