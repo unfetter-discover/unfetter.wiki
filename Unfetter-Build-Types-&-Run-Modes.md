@@ -58,7 +58,8 @@ Description: This mode will build Unfetter from source.  The UI will be precompi
 
 Run modes are set in the docker-compose yaml file that's used to build the application.  To change run mode, all instances of the variable in the yaml file must be edited to the desired mode.
 
-```# Options: UAC, TEST, DEMO
+```
+# Options: UAC, TEST, DEMO
 - RUN_MODE=DEMO
 ```
 
