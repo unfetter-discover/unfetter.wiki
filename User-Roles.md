@@ -18,6 +18,7 @@ Note: No one can create STIX with a `created_by_ref` to an organization he/she d
 ### Organization Management Dashboard
 
 Organization Leader: Can view and approve/deny people whom ask to join a group he/she is an organization leader of
+
 Admin: Can approve/deny anyone to any group
 
 ### Additional Admin Privileges
