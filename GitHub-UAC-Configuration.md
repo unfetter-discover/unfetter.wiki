@@ -69,6 +69,8 @@ Please note that setting this variable when not behind a proxy will cause errors
 
 ### User Flow
 
+Unfetter's `Sign In` button will automatically redirect users to a GitHub page, where the user can sign in and/or authorize Unfetter to accept their GitHub sign in.
+
 The first time a user signs into Unfetter through GitHub, he/she will be routed to the Unfetter registration page.  After registration is complete, the user will be registered but not approved.  The user will only be able to use the site after approval.
 
 ### User Approval (First User)
