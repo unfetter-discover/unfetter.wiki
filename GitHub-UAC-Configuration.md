@@ -35,6 +35,8 @@ https://github.com/settings/developers
 
 ### Configuration File
 
+There is a python 2 script to assist in the creation of the configuration file at `unfetter-store/unfetter-utils/api_configuration_tool.py`.  Execute this file via `python api_configuration_tool.py`.  This will require python 2, but does not require any additional packages.
+
 The relevant configuration will be stored at `unfetter-store/unfetter-discover-api/api/config/private-config.json`.  The template is:
 
 ```
@@ -49,8 +51,6 @@ The relevant configuration will be stored at `unfetter-store/unfetter-discover-a
     "unfetterUiCallbackURL": "https://(domain)/#/users/login-callback"
 }
 ```
-
-There is a python 2 script to assist in the creation of this file at `unfetter-store/unfetter-utils/api_configuration_tool.py`.  Execute this file via `python api_configuration_tool.py`.  This will require python 2, but does not require any additional packages.
 
 ### Configuring Unfetter for HTTPS Proxies
 
