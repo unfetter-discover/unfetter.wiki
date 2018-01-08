@@ -27,6 +27,8 @@ You should see output on the command line as well as Chrome should open a new wi
 # The Unfetter Team's Dev Process
 The Unfetter team uses a feature branch and pull request model for development
 
+Details at the [Unfetter Developer's Page](unfetter-developer)
+
 ## For internal developers
 * Create a Github issue in [unfetter-discover/unfetter](https://github.com/unfetter-discover/unfetter/issues)
 * From the latest `develop` branch, checkout a new feature branch. Prefix the branch with an `issue-` or just give the branch a descriptive name.
