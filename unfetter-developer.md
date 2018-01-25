@@ -12,7 +12,7 @@ These are the tools we use and how we use them.
      * The develop branch is where any working code is pushed to. It should not break Unfetter
      * We are following the [Git Flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) process.
      * Feature Branches are either named as "issue-<number>" based on the GitHub issue it corresponds to.
-     * Larger feature branches, that incorporate multiple Issues, can be named "descriptive-title" using "-" to separate works. Don't make it too big.
+     * Larger feature branches, that incorporate multiple Issues, can be named "descriptive-title" using "-" to separate words. Don't make it too big.
      * Feature Branches are rebased, usually merged onto develop branch.
      * Feature branches are merged, via Pull Requests.  
      * When a PR is approved and merged, we try and use the squash commit options. This gives a cleaner, linear commit history.
