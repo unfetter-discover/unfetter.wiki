@@ -2,7 +2,7 @@
 
 ### Overview
 
-- Unfetter uses https://nodemailer.com/about/[Nodemailer]for email alerting
+- Unfetter uses https://nodemailer.com/about/[Nodemailer] for email alerting
 - This is currently only available in the development / case 2 build
 - It requires manual creation of a configuration file and setting of environmental variables
 - The emailing is handled through the `unfetter-socket-server` container
