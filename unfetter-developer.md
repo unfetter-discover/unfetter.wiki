@@ -60,9 +60,9 @@ Unfetter uses test driven development methods.  More information will be coming.
 * Unfetter makes use of [Mongodb](https://docs.mongodb.com/manual/introduction).
 # Debugging
 * Here is how you debug node in docker with vs code
-1. go to the debug tab
-1. click the gear to bring up `launch.json`
-1. add the following configuration to the list:
+1. Go to the debug tab
+1. Click the gear to bring up `launch.json`
+1. Add the following configuration to the list:
 ```
 {
   "type": "node",
