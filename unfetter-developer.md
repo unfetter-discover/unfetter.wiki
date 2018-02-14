@@ -58,3 +58,20 @@ Unfetter uses test driven development methods.  More information will be coming.
 # Database
 * There are two Mongo collections.  One for all the STIX and MitreAttackPattern data, the other is for configuration of Unfetter.
 * Unfetter makes use of [Mongodb](https://docs.mongodb.com/manual/introduction).
+# Debugging
+* Here is how you debug node in docker with vs code
+1. go to the debug tab
+1. click the gear to bring up `launch.json`
+1. add the following configuration to the list:
+```
+{
+  "type": "node",
+  "request": "attach",
+  "name": "unfetter API",
+  "address": "localhost",
+  "port": 5555,
+  "localRoot": "${workspaceRoot}/(place route to unfetter store here)/unfetter-discover-api",
+  "remoteRoot": "/usr/share/unfetter-discover-api",
+  "protocol": "inspector"
+}
+```
