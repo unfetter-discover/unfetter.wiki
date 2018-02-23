@@ -13,11 +13,7 @@ db.getCollection('stix').find({})
 ```
 
 ### 2. Stop the stack
-### 3. Add the username and password to `docker-compose`
-
-- Change all instances of `MONGO_USER=` to `MONGO_USER=<yourusername>`
-- Change all instances of `MONGO_PASSWORD=` to `MONGO_PASSWORD=<yourpassword>`
-
+### 3. Add `MONGO_USER=<yourusername>` and `MONGO_PASSWORD=<yourpassword>` environmental variables to the host system executing `docker-compose`
 ### 4. Enable the `--auth` flag for MongoDB in `docker-compose`
 
 Uncomment the following line under `cti-stix-store-repository`: 
