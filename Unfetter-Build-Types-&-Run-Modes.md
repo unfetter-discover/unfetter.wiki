@@ -20,7 +20,7 @@ The build type for Unfetter is determined by the `docker-compose` yaml file that
 |-------------|------------------------------|-----------------------|
 | Demo        | Nginx Served                 | Node                  |
 | Development | Angular Served + Live reload | Nodemon + Live reload |
-| Build       | Nginx Served                 | pm2 + clustering      |
+| Deploy       | Nginx Served                 | pm2 + clustering      |
 
 ### Demo
 
