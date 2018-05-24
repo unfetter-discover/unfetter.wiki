@@ -36,7 +36,7 @@ Description: This mode will download Unfetter's docker images from Dockerhub.  T
 
 docker-compose file: docker-compose.development.yml
 
-`docker-compose -f docker-compose.development.yml up`
+`docker-compose -f docker-compose.yml -f docker-compose.development.yml up`
 
 Compatible run modes: DEMO and UAC
 Default run mode: UAC
@@ -47,7 +47,7 @@ Description: This mode will build Unfetter from source.  The API and UI will be 
 
 docker-compose file: docker-compose.deploy.yml
 
-`docker-compose -f docker-compose.deploy.yml up`
+`docker-compose -f docker-compose.yml -f docker-compose.deploy.yml up`
 
 Compatible run modes: DEMO and UAC
 Default run mode: DEMO
@@ -61,6 +61,16 @@ Run modes are set in the docker-compose yaml file that's used to build the appli
 ```
 # Options: UAC, TEST, DEMO
 - RUN_MODE=DEMO
+```
+
+Additionally, the unfetter-ui run mode is determined by its entry point:
+
+```
+entrypoint:
+- npm
+- run
+# Options: serve:docker:dev:uac, serve:docker:dev:demo
+- serve:docker:dev:uac
 ```
 
 ### DEMO
