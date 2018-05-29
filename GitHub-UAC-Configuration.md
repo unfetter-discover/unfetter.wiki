@@ -1,12 +1,12 @@
-# Configuring Unfetter for Github-based UAC
+# Configuring Unfetter for Github- and Gitlab-based UAC
 
 ### Overview
 
 Outline of the process described below:
-1. Register a GitHub application
+1. Register a GitHub and/or Gitlab application
 2. Run the configuration script to get the application running
 3. **_If_ behind a proxy**, apply appropriate configurations
-4. Sign into the UI using GitHub and complete registration
+4. Sign into the UI using GitHub or Gitlab, and complete registration
 5. Use the script to promote a user to admin
 6. Complete further user approvals through the admin dashboard
 
@@ -14,6 +14,8 @@ Requirements:
 * Unfetter & Docker installed (note, the unfetter-discover-api will not run correctly before these configurations are complete)
 * python 2
 * pip or another python package manager that can install PyMongo
+
+---
 
 ### Registering GitHub OAuth Application
 
@@ -27,11 +29,29 @@ The Authorization callback URL will be `https://(domain)/api/auth/github-callbac
 
 `domain` is the domain that the users will accessing Unfetter from.  For local development, that will be `localhost`.
 
----
-
-After the application is registered, the you will need the `Client ID` and `Client Secret` from:
+After the application is registered, you will need the `Client ID` and `Client Secret` from:
 
 https://github.com/settings/developers
+
+---
+
+### Registering Gitlab OAuth Application
+
+Register a Gitlab OAuth application here:
+
+_https://gitlab.com_/profile/applications
+
+You can replace _https://gitlab.com_, if you have a private Gitlab instance you would prefer to use. Note that the URL and configuration screens may be different on older versions of Gitlab.
+
+The Redirect URL will be `https://(domain)/api/auth/gitlab-callback`
+
+`domain` is the domain that the users will accessing Unfetter from.  For local development, that will be `localhost`.
+
+Select the "api" and "read_user" Scopes, and hit "Save Application".
+
+After the application is registered, Gitlab will display the `Client ID` and `Client Secret` to you.
+
+---
 
 ### Configuration File
 
@@ -40,17 +60,25 @@ There is a python 2 script to assist in the creation of the configuration file a
 The relevant configuration will be stored at `unfetter-store/unfetter-discover-api/api/config/private-config.json`.  The template is:
 
 ```
-{    
+{
     "github": {
-        "clientSecret": "(Your GitHub Client Secret)",
         "clientID": "(Your GitHub Client ID)",
-        "callbackURL": "https://(domain)/api/auth/github-callback"
+        "clientSecret": "(Your GitHub Client Secret)"
+    },
+    "gitlab": {
+        "gitlabURL": "https://gitlab.com",
+        "clientID": "(Your GitHub Client ID)",
+        "clientSecret": "(Your GitHub Client Secret)"
     },
     "jwtSecret": "(password)",
     "sessionSecret": "(password)",
     "unfetterUiCallbackURL": "https://(domain)/#/users/login-callback"
 }
 ```
+
+The script will step you through adding these values. You are not required to provide both GitHub and Gitlab configuration, but at least one is required. Note that the Gitlab configuration allows you to point to a private Gitlab instance, instead of the Internet site.
+
+---
 
 ### Configuring Unfetter for HTTPS Proxies
 
@@ -67,11 +95,15 @@ To configure Unfetter to run properly when deployed behind a proxy, you can set 
 
 Please note that setting this variable when not behind a proxy will cause errors.
 
+---
+
 ### User Flow
 
-Unfetter's `Sign In` button will automatically redirect users to a GitHub page, where the user can sign in and/or authorize Unfetter to accept their GitHub sign in.
+Unfetter's `Sign In` button will drop down a menu of login choices for each service (Github and Gitlab, for example) that you configured above. After clicking a menu choice, if necessary, you will be automatically redirected to the service's login page, and/or authorize Unfetter to accept their sign in.
 
-The first time a user signs into Unfetter through GitHub, he/she will be routed to the Unfetter registration page.  After registration is complete, the user will be registered but not approved.  The user will only be able to use the site after approval.
+The first time a user signs into Unfetter, he/she will be routed to the Unfetter registration page.  After registration is complete, the user will be registered but not approved.  The user will only be able to use the site after approval.
+
+---
 
 ### User Approval (First User)
 
@@ -80,6 +112,8 @@ There is a python 2 script to handle user approval and role promotion at `unfett
 This script is intended only to be used *after* a user has registered.
 
 It is recommended to use this tool to designate at least one admin.  This is currently the only way to promote people to admin.
+
+---
 
 ### User Approval (Admin Dashboard)
 
