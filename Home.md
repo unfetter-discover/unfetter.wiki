@@ -9,7 +9,7 @@ We switched to Ansible because it gives us more flexibility in configuring and c
 If you are a developer this page on [Unfetter for Developers](https://github.com/unfetter-discover/unfetter/wiki/Unfetter-for-Developers) lays out how we do development and might help you setup your IDE the way we do.
 
 # Testing Unfetter Discover
-Unfetter Discover has unit tests in the following project. The team is in the works to have them under a Jenkins CI.  
+Unfetter Discover is building out Unit tests as described in our [Testing Process](https://github.com/unfetter-discover/unfetter/wiki/Testing-Process).  We are exploring the use of Jenkins for integration testing.  More to come soon.
 
 # Customizing the Deployment
 There are a number of items you can configure in the deployment:
