@@ -8,11 +8,11 @@ in progress
 Unfetter Discover has unit tests in the following project. The team is in the works to have them under a Jenkins CI.  
 
 ### To run the test manually
-You can see how to test Unfetter in our [Testing Unfetter](testing unfetter)
+Details at the [Testing-Unfetter-Discover] Page
 # The Unfetter Team's Dev Process
 The Unfetter team uses a feature branch and pull request model for development
 
-Details at the [Testing-Unfetter-Discover] Page
+
 
 ## For internal developers
 * Create a Github issue in [unfetter-discover/unfetter](https://github.com/unfetter-discover/unfetter/issues)
