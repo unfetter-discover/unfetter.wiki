@@ -76,7 +76,7 @@ Unfetter uses test driven development methods.  More information will be coming.
 }
 ```
 
-# Our GitHub Process
+# More Details On GitHub
 * Create a Github issue in [unfetter-discover/unfetter](https://github.com/unfetter-discover/unfetter/issues)
 * From the latest `develop` branch, checkout a new feature branch. Prefix the branch with an `issue-` or just give the branch a descriptive name.
 
@@ -107,4 +107,4 @@ Unfetter uses test driven development methods.  More information will be coming.
 * Open a Pull Request in the respective project. ie; [ui](https://github.com/unfetter-discover/unfetter-ui/compare), [store](https://github.com/unfetter-discover/unfetter-store/compare), or [unfetter](https://github.com/unfetter-discover/unfetter/compare) Be sure to select `develop` as the base branch and `issue-<num>` as the compare branch. 
 
 ## For external developers
-External developers use a Git fork vs. Git branch model.  Notes coming soon...
+External developers use a Git fork vs. Git branch model.  You are welcome to do a Pull Request back to our repo.  But please make sure there is an issue that states what is needed and how its done.
