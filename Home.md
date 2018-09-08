@@ -12,7 +12,7 @@ You can see how to test Unfetter in our [Testing Unfetter](testing unfetter)
 # The Unfetter Team's Dev Process
 The Unfetter team uses a feature branch and pull request model for development
 
-Details at the [Unfetter Developer's Page](unfetter-developer)
+Details at the [Unfetter Developer's Page](Testing Unfetter Discover)
 
 ## For internal developers
 * Create a Github issue in [unfetter-discover/unfetter](https://github.com/unfetter-discover/unfetter/issues)
