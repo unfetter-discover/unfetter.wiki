@@ -13,7 +13,7 @@ Unfetter Discover is building out Unit tests as described in our [Testing Proces
 
 # Customizing the Deployment
 There are a number of items you can configure in the deployment:
-* You can setup [Email Alerting)(https://github.com/unfetter-discover/unfetter/wiki/Email-Alerting).
+* You can setup [Email Alerting](https://github.com/unfetter-discover/unfetter/wiki/Email-Alerting).
 * Since our backend uses [STIX 2.0](https://oasis-open.github.io/cti-documentation/stix/intro), we have [TAXII 2.0](https://oasis-open.github.io/cti-documentation/taxii/intro) Servers and Clients that can be setup to exchange STIX Data.  [TAXII Integration](https://github.com/unfetter-discover/unfetter/wiki/TAXII-Integration) pages will help you do that.
 
 
