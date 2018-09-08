@@ -9,3 +9,6 @@ If you are a developer this page on [Unfetter for Developers](https://github.com
 # Testing Unfetter Discover
 Unfetter Discover has unit tests in the following project. The team is in the works to have them under a Jenkins CI.  
 
+# Customizing the Deployment
+There are a number of items you can configure in the deployment. You can setup [Email Alerting)(https://github.com/unfetter-discover/unfetter/wiki/Email-Alerting).  Since our backend uses [STIX 2.0](https://oasis-open.github.io/cti-documentation/stix/intro), we have [TAXII 2.0](https://oasis-open.github.io/cti-documentation/taxii/intro) Servers and Clients that can be setup to exchange STIX Data.  [TAXII Integration](https://github.com/unfetter-discover/unfetter/wiki/TAXII-Integration) pages will help you do that.
+
