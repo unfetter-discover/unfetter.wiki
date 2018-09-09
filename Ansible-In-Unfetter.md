@@ -6,6 +6,7 @@ For Unfetter, we use Ansible Playbooks to make it easier to customize YOUR deplo
 # Deployments
 The different types of Unfetter Deployments are discussed on the [Types and Deployments Page](https://github.com/unfetter-discover/unfetter/wiki/Developers-Page).  Ansible knows which deployment type to use based on the host Group Variables, as discussed below.
 
+
 # Variables
 Ansible variables are used to identify host specific attributes, control how the ansible playbooks build the docker images and containers, and allow for deployment specific configurations.  We setup the variables to support a number of different ways to customize and deploy.
 
