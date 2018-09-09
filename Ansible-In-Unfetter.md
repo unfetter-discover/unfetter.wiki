@@ -16,11 +16,39 @@ We are relying on the hosts listed under the [deployed] group in the hosts.ini f
 
 ```ansible-playbook deploy-dev.yml``` will always build docker images and deploy the docker containers in the develop mode.  This playbook is for developers specifically and should never be used in production.
 
+## build
+These playbooks will build the docker images, but will not create and deploy the docker containers.  If you wish to build Unfetter from source code, these are the playbooks to use.
+
+```ansible-playbook build-prod.yml``` will build all the docker images that are part of Docker Hub.  
+
+## Tasks
+Tasks are configuration focused playbooks that perform a specific function or task.  Although the build and deploy playbooks will get Unfetter running, these task playbooks are needed in the management, reconfiguration, or update of Unfetter
+
+```ansible-playbook task-backup-vol-container.yml``` will backup the database and configuration files from the Unfetter containers directly
+```ansible-playbook task-prep-remote-host.yml``` will install all the baseline software needed to run Unfetter on a remote using SSH.  
+```ansible-playbook task-reconfigure-private-vol.yml``` will forcibly recreate the private-vol volume that is used to setup GitHub or GitLab UAC.  It will overwrite the backup files and the docker volumes
+```ansible-playbook task-upgrade*``` will run the scripts necessary to upgrade the backend database or configuration files for running next versions of Unfetter.  Upgrades are discussed later ###TODO###
+```ansible-playbook task-push-registry.yml``` will properly tag and PUSH the docker images, created using build-prod.yml, to the Docker registry of choice.  
+
 
 # Deployments
-
+The different types of Unfetter Deployments are discussed on the [Types and Deployments Page](https://github.com/unfetter-discover/unfetter/wiki/Developers-Page).  Ansible knows which deployment type to use based on the host Group Variables, as discussed below.
 
 # Variables
+Ansible variables are used to identify host specific attributes, control how the ansible playbooks build the docker images and containers, and allow for deployment specific configurations.  We setup the variables to support a number of different ways to customize and deploy.
+
+## Groups
+Group Vars are variables that apply to a whole "group" of hosts.  We split hosts into the groups of development, production, uac, deployed and demo.  A host can live in multiple groups, such as production AND uac.  "development" and "production" groups control the ports that are exposed, whether to use pre-compiled Javascript or run the UI in a debug mode.
+
+"uac" and "demo", on the other hand, controls if and how User Access Control is implemented.
+
+"deployed" is a different group.  Any hosts listed in this group will be the focused hosts of the playbooks.  deploy-dev.yml and build-prod.yml are the only playbooks that ignore the "deployed" group, and are really intended for the developer's use.
+
+## Hosts
+Create a "host_vars" directory under ansible, and add a file for every host you wish to have host specific configurations.  These variables will override the Group Vars.  This is the recommended location to put your production specific variables in, so they are not overwritten by new versions of Unfetter
+
+## Override
+The override.yml file under group_vars will override the variables whether they are host vars, group vars, or role vars. 
 
 
 # 
