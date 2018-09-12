@@ -10,20 +10,25 @@ The different types of Unfetter Deployments are discussed on the [Types and Depl
 # Variables
 Ansible variables are used to identify host specific attributes, control how the ansible playbooks build the docker images and containers, and allow for deployment specific configurations.  We setup the variables to support a number of different ways to customize and deploy.
 
-## Groups
+## Group Variables
 Group Vars are variables that apply to a whole "group" of hosts.  We split hosts into the groups of development, production, uac, deployed and demo.  A host can live in multiple groups, such as production AND uac.  "development" and "production" groups control the ports that are exposed, whether to use pre-compiled Javascript or run the UI in a debug mode.
 
 "uac" and "demo", on the other hand, controls if and how User Access Control is implemented.
 
 "deployed" is a different group.  Any hosts listed in this group will be the focused hosts of the playbooks.  deploy-dev.yml and build-prod.yml are the only playbooks that ignore the "deployed" group, and are really intended for the developer's use.
 
-## Hosts
+## Host Variables
+To customize your deployment, we recommend creating a prod-uac.yml file under a host_vars directory under unfetter/ansible.  This file will let you over ride any of the group variables you want.
 Create a "host_vars" directory under ansible, and add a file for every host you wish to have host specific configurations.  These variables will override the Group Vars.  This is the recommended location to put your production specific variables in, so they are not overwritten by new versions of Unfetter
 
 ## Override
 The override.yml file under group_vars will override the variables whether they are host vars, group vars, or role vars. 
+## What Variables should I be overriding?
 
-
+* backup_directory - This is the location where you want to store backups of configuration files, database, etc.  This is defaulted to the ansible directory. however, you may wish to store backups somewhere else.
+* api_domain - This is the domain in which you are hosting the API for Unfetter. This is used by the GitHub or GitLab authentication to validate your OAuth2 configuration.  You can read more about GitHub authentication on our [Authentication Wiki Page](https://github.com/unfetter-discover/unfetter/wiki/GitHub-&-Gitlab-UAC-Configuration)
+* ui_domain - This is similar to the api_domain above
+ 
 
 # Our Playbooks
 The Ansible directory under the unfetter GitHub repository hosts the Ansible playbooks and roles.  We assume at this point, you are familiar enough with Ansible to know how playbooks, variables and ansible roles work.  
