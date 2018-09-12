@@ -2,7 +2,7 @@ The Unfetter repo for the Unfetter Discover GitHub organization houses the main 
 
 Check out the [User Guide](https://github.com/unfetter-discover/unfetter/wiki/User-Guide) and the [Unfetter Website](http://www.unfetter.io)
 
-# How we Use Docker and Ansible
+# Deploying Unfetter Disocver
 We switched to Ansible because it gives us more flexibility in configuring and customizing Unfetter.  You can read about it on the [Ansible Page](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter)
 
 # Running Unfetter Discover for developers
