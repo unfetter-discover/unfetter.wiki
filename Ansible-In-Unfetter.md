@@ -65,6 +65,7 @@ Ansible provides a couple of playbooks that should be used when you are upgradin
 * Be sure to correct any variables that might have been overwritten by the latest checkout of the repository.
 * ```ansible-playbook task-backup-vol-container.yml``` will copy all volatile data to a location on disc, as identified in the hosts.ini file. 
 * While the old version of Unfetter is running, run each of the upgrade playbooks starting with the version after the one currently running.  ```docker ps``` which show you which version you are running from the tags
+** If you are running 0.3.6, then docker ps will not show you a version number.  
 * After each version is run, stop and remove the containers with:```docker stop $(docker ps -a -q) && docker rm $(docker ps -a -q) $$ docker rmi $(docker images -q)```
 * After your containers and images are removed, now rebuild Unfetter, with ```ansible-playbook deploy.yml```
 
