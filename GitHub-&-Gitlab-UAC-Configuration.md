@@ -53,31 +53,13 @@ After the application is registered, Gitlab will display the `Client ID` and `Cl
 
 ---
 
-### Configuration File
+### Configuring
+When you build Unfetter for the first time using Ansible, the playbook will know that you do not have your UAC settings and will ask you for the above information
 
-There is a python 2 script to assist in the creation of the configuration file at `unfetter-store/unfetter-utils/api_configuration_tool.py`.  Execute this file via `python api_configuration_tool.py`.  This will require python 2, but does not require any additional packages.
-
-The relevant configuration will be stored at `unfetter-store/unfetter-discover-api/api/config/private-config.json`.  The template is:
-
+You may always reconfigure your private settings by running
 ```
-{
-    "github": {
-        "clientID": "(Your GitHub Client ID)",
-        "clientSecret": "(Your GitHub Client Secret)"
-    },
-    "gitlab": {
-        "gitlabURL": "https://gitlab.com",
-        "clientID": "(Your GitHub Client ID)",
-        "clientSecret": "(Your GitHub Client Secret)"
-    },
-    "jwtSecret": "(password)",
-    "sessionSecret": "(password)",
-    "unfetterUiCallbackURL": "https://(domain)/#/users/login-callback"
-}
+ansible-playbook task-reconfigure-private-vol.yml
 ```
-
-The script will step you through adding these values. You are not required to provide both GitHub and Gitlab configuration, but at least one is required. Note that the Gitlab configuration allows you to point to a private Gitlab instance, instead of the Internet site.
-
 ---
 
 ### Configuring Unfetter for HTTPS Proxies
