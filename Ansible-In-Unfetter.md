@@ -19,7 +19,9 @@ Group Vars are variables that apply to a whole "group" of hosts.  We split hosts
 
 ## Host Variables
 To customize your deployment, we recommend creating a prod-uac.yml file under a host_vars directory under unfetter/ansible.  This file will let you over ride any of the group variables you want.
-Create a "host_vars" directory under ansible, and add a file for every host you wish to have host specific configurations.  These variables will override the Group Vars.  This is the recommended location to put your production specific variables in, so they are not overwritten by new versions of Unfetter
+Create a "host_vars" directory under ansible, and add a file for every host you wish to have host specific configurations.  These variables will override the Group Vars.  This is the recommended location to put your production specific variables in, so they are not overwritten by new versions of Unfetter.
+
+In release 0.3.11 of Unfetter, there will be a demo host_vars file that will articulate the likely variables that need to be overwritten to deploy to your own environment
 
 ## Override
 The override.yml file under group_vars will override the variables whether they are host vars, group vars, or role vars. 
