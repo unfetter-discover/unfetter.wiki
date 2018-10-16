@@ -23,14 +23,11 @@ The following is a list of the deployment names
 | Name | UAC? | Dev or Prod | Legacy |
 | --- | --- | --- | --- |
 | dev | Y | Dev | N |
-
-
-
-| dev-demo         |  N     |     Dev      |   N    |
-| prod-uac         |  Y     |     Prod     |   N    |
-| prod-demo        |  N     |     Prod     |   N    |
-| prod-legacy-uac  |  Y     |     Prod     |   Y    |
-| prod-legacy-demo |  N     |     Prod     |   Y    |
+| dev-demo | N | Dev | N |
+| prod-uac | Y | Prod | N |
+| prod-demo | N | Prod | N |
+| prod-legacy-uac | Y | Prod | Y |
+| prod-legacy-demo | N | Prod | Y |
 
 
 
