@@ -1,17 +1,3 @@
-# Overview
-
-### Build Types
-* Demo
-* Development
-* Deploy
-
-### Run Modes
-* DEMO
-* UAC
-* TEST
-
----
-
 ## Build Types
 
 Unfetter has a number of different ways that you may want to deploy the stack. The main differences are UAC or Demo and Production or Development
