@@ -1,4 +1,4 @@
-## 0.3.6
+# 0.3.6
 0.3.6 and before versions of Unfetter leveraged Docker Compose to build Unfetter.  This was fine, but really required alot of work to configure Unfetter properly.
 
 Starting with 0.3.7, Unfetter moved to an Ansible build process that works significantly better.  We also did a few other things
@@ -7,9 +7,7 @@ Starting with 0.3.7, Unfetter moved to an Ansible build process that works signi
 * Like the Cloud? Use it
 * Use ansible for all configuration and management of Unfetter including getting backups, upgrades, etc.
 
-***
 
-# 0.3.6 to - 0.3.7 Moving from Docker Compose to Ansible
 Moving from 0.3.6 to 0.3.7 is the most difficult.  Our ansible build is using a few different docker concepts such as Docker named Volumes, backup directories that may include secret information, and docker tag versioning.
 
 WARNING: This upgrade assumes you are building a production version of Unfetter and not development.
@@ -41,6 +39,14 @@ ansible-playbook task-backup-vol-container.yml
 * Upgrade to 0.3.7 with the following ansible command
 ``` 
 ansible-playbook task-upgrade-0.3.7.yml
+```
+* Move on the upgrading post 0.3.7
+
+# Upgrading from 0.3.7 or later
+* Save your backup files to somewhere in case there is a failure
+* Backup the database
+``` 
+ansible-playbook task-backup-vol-container.yml
 ```
 * Run the remaining task-upgrade-*.*.*.yml, in order to bring Unfetter configuration files up to latest version
 * Perform another backup of the database
