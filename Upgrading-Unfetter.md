@@ -30,7 +30,9 @@ cd ansible
 * Update this file with the variables you need to override.  
 * Look at hosts.ini file, and verify that your desired deployment type is in the [deployed] group
 * Make a backup of all config and volatile information.  Use the following command:
-``` ansible-playbook task-backup-vol-container.yml ```
+``` 
+ansible-playbook task-backup-vol-container.yml
+```
 * Evaluate the backup directory, default is ansible/backup, to determine if you have the mongo database, and your certs
 * Copy the backup directory to another location, so that it can't be overwritten.
 * Upgrade to 0.3.7 with the following ansible command
@@ -39,7 +41,9 @@ ansible-playbook task-upgrade-0.3.7.yml
 ```
 * Run the task-upgrade-*.*.*.yml, in order to bring Unfetter configuration files up to latest version
 * Perform another backup of the database
-``` ansible-playbook task-backup-vol-container.yml ```
+```
+ansible-playbook task-backup-vol-container.yml
+```
 * Now, need to delete all versions of Unfetter
 ```
 docker stop $(docker ps -a)
@@ -47,6 +51,8 @@ docker rm $(docker ps -a -q)
 docker rmi $(docker images -q)
 ```
 * Now, rebuild Unfetter
-``` ansible-playbook deploy.yml ```
+```
+ansible-playbook deploy.yml
+```
 * If you are running in UAC mode, you should be asked to re-enter your UAC values
 * you should be deployed with the latest version
