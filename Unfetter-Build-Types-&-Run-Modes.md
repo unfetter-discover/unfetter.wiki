@@ -20,9 +20,12 @@ Using group variables, Ansible is able to determine how to build with these thre
 
 The following is a list of the deployment names
 /***
-|    Name          | UAC?   | Dev or Prod  | Legacy |
-|------------------|--------|--------------|--------|
-| dev              |  Y     |     Dev      |   N    |
+| Name | UAC? | Dev or Prod | Legacy |
+| --- | --- | --- | --- |
+| dev | Y | Dev | N |
+
+
+
 | dev-demo         |  N     |     Dev      |   N    |
 | prod-uac         |  Y     |     Prod     |   N    |
 | prod-demo        |  N     |     Prod     |   N    |
