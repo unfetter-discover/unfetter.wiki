@@ -19,7 +19,7 @@ Unfetter has the ability to deploy for legacy browsers if desired.  This is not 
 Using group variables, Ansible is able to determine how to build with these three build types using already named hosts.  The hosts are found in the hosts.ini file.   The variables are set in the group_vars file.  Most people can build their Unfetter environment without changing the variables in the group_vars.  Overloading deployment specific information, like ssh key location, domains, etc, can be done with host_vars.  All this is explained in the [Ansible Pages](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter)
 
 The following is a list of the deployment names
-/***
+
 | Name | UAC? | Dev or Prod | Legacy |
 | --- | --- | --- | --- |
 | dev | Y | Dev | N |
@@ -31,7 +31,7 @@ The following is a list of the deployment names
 | prod-demo        |  N     |     Prod     |   N    |
 | prod-legacy-uac  |  Y     |     Prod     |   Y    |
 | prod-legacy-demo |  N     |     Prod     |   Y    |
-***/
+
 
 
 ### Development
