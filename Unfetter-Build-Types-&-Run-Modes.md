@@ -14,64 +14,47 @@
 
 ## Build Types
 
-The build type for Unfetter is determined by the `docker-compose` yaml file that's used to build the project.  Currently, only the UI and API containers different between build types.
+Unfetter has a number of different ways that you may want to deploy the stack. The main differences are UAC or Demo and Production or Development
 
-|             | UI                           | API                   |
-|-------------|------------------------------|-----------------------|
-| Demo        | Nginx Served                 | pm2 + clustering         |
-| Development | Angular Served + Live reload | Nodemon + Live reload |
-| Deploy       | Nginx Served                 | pm2 + clustering      |
+### Development or Production
+In "development" mode, Unfetter will build, from source, all of the docker containers and will deploy with developer settings turned on.  This includes live reloading of the source and running a separate Unfetter-UI container vs compiling the UI code and storing in the Gateway container, and there are ports open to many of the containers including the database and API.  You should never deploy Development on an internet facing machine.
 
-### Demo
+Development runs best if running locally.  However, the "Production" deployment can be run remotely using Ansible to manage the deployment.
 
-docker-compose file: docker-compose.yml
+### UAC vs DEMO
+In UAC mode, either GitHub or GitLab is used for user authentication.  Its up to you to create an OAuth application in GitHub or GitLab and properly configure.  You can use the [Unfetter UAC](https://github.com/unfetter-discover/unfetter/wiki/GitHub-&-Gitlab-UAC-Configuration) page to learn how to configure.
 
-`docker-compose up`
+In Demo mode, there is no user authentication.  Anyone can add, edit or delete from the instance.
 
-Compatible run modes: DEMO
+### Legacy vs Standard
+Unfetter has the ability to deploy for legacy browsers if desired.  This is not recommended unless absolutely necessary.
 
-Description: This mode will download Unfetter's docker images from Dockerhub.  This build type is currently incompatible with UAC.  
+## Naming your Build Instance
+Using group variables, Ansible is able to determine how to build with these three build types using already named hosts.  The hosts are found in the hosts.ini file.   The variables are set in the group_vars file.  Most people can build their Unfetter environment without changing the variables in the group_vars.  Overloading deployment specific information, like ssh key location, domains, etc, can be done with host_vars.  All this is explained in the [Ansible Pages](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter)
+
+The following is a list of the deployment names
+|    Name          | UAC?   | Dev or Prod  | Legacy |
+|------------------|--------|--------------|--------|
+| dev              |  Y     |     Dev      |   N    |
+| dev-demo         |  N     |     Dev      |   N    |
+| prod-uac         |  Y     |     Prod     |   N    |
+| prod-demo        |  N     |     Prod     |   N    |
+| prod-legacy-uac  |  Y     |     Prod     |   Y    |
+| prod-legacy-demo |  N     |     Prod     |   Y    |
+
+
 
 ### Development
 
-docker-compose file: docker-compose.development.yml
-
-`docker-compose -f docker-compose.yml -f docker-compose.development.yml up`
-
-Compatible run modes: DEMO and UAC
-Default run mode: UAC
+`ansible-playbook deploy-dev.yml`
 
 Description: This mode will build Unfetter from source.  The API and UI will be running with live reloading for code changes.  This mode is not for multi-user setups.
 
 ### Deploy
+Change the hosts.ini file so that the proper deployment type, listed above, is part of the "deployed" group
 
-docker-compose file: docker-compose.deploy.yml
+`ansible-playbook deploy.yml`
 
-`docker-compose -f docker-compose.yml -f docker-compose.deploy.yml up`
-
-Compatible run modes: DEMO and UAC
-Default run mode: DEMO
-
-Description: This mode will build Unfetter from source.  The UI will be precompiled and served through nginx.  The API will be deployed in a cluster with PM2.  This is the ideal run mode for multi user setups.
-
-## Run Modes
-
-Run modes are set in the docker-compose yaml file that's used to build the application.  To change run mode, all instances of the variable in the yaml file must be edited to the desired mode.
-
-```
-# Options: UAC, TEST, DEMO
-- RUN_MODE=DEMO
-```
-
-Additionally, the unfetter-ui run mode is determined by its entry point:
-
-```
-entrypoint:
-- npm
-- run
-# Options: serve:docker:dev:uac, serve:docker:dev:demo
-- serve:docker:dev:uac
-```
 
 ### DEMO
 
