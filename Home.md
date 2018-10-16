@@ -5,6 +5,9 @@ Check out the [User Guide](https://github.com/unfetter-discover/unfetter/wiki/Us
 # Deploying Unfetter Discover
 We switched to Ansible because it gives us more flexibility in configuring and customizing Unfetter.  You can read about it on the [Ansible Page](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter)
 
+# Upgrading
+Upgrading from one version to another has been made easier after we moved to ansible. You can read about it in our [Upgrade Page](https://github.com/unfetter-discover/unfetter/wiki/Upgrading-Unfetter)
+
 # Running Unfetter Discover for developers
 If you are a developer this page on [Unfetter for Developers](https://github.com/unfetter-discover/unfetter/wiki/Developers-Page) lays out how we do development and might help you setup your IDE the way we do.
 
