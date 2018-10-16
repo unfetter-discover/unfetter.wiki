@@ -1,4 +1,4 @@
-# 0.3.6
+# 0.3.6 or Earlier
 0.3.6 and before versions of Unfetter leveraged Docker Compose to build Unfetter.  This was fine, but really required alot of work to configure Unfetter properly.
 
 Starting with 0.3.7, Unfetter moved to an Ansible build process that works significantly better.  We also did a few other things
