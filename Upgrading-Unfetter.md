@@ -29,7 +29,7 @@ cd ansible
 * Using the "host_vars/demo.yml" as a guide, create a configuration file that matches your deployment type "dev.yml, prod-uac.yml, prod-demo.yml, prod-legacy-uac.yml, prod-legacy-demo.yml"
 * Update this file with the variables you need to override.  
 * Look at hosts.ini file, and verify that your desired deployment type is in the [deployed] group
-* Make a backup of all config and volatile information.  Use the following command:
+* Make a backup of all config and volatile information with the [task-backup-vol-container.yml](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter#tasks) playbook.  :warning: While Unfetter is still running, use the following command:
 ``` 
 ansible-playbook task-backup-vol-container.yml
 ```
