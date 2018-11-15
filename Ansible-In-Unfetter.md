@@ -36,7 +36,12 @@ The override.yml file under group_vars will override the variables whether they 
 * backup_directory - This is the location where you want to store backups of configuration files, database, etc.  This is defaulted to the ansible directory. however, you may wish to store backups somewhere else.
 * api_domain - This is the domain in which you are hosting the API for Unfetter. This is used by the GitHub or GitLab authentication to validate your OAuth2 configuration.  You can read more about GitHub authentication on our [Authentication Wiki Page](https://github.com/unfetter-discover/unfetter/wiki/GitHub-&-Gitlab-UAC-Configuration)
 * ui_domain - This is similar to the api_domain above
- 
+
+# Where is the data stored?
+Unfetter version 0.3.7 and later uses [Docker named volumes](https://docs.docker.com/storage/volumes/) to store all volatile and customer defined data.  That includes the Mongo data, SSL certs, and any configuration file.  When Unfetter is first started, Ansible will look to see if a named volume exists.  If it does, then it uses the data in the volume.  If the volume does not exist, it will look in the `backup_directory` for the files.  The backups are made with the `task-backup-vol-container.yml`.  That file is explained below.
+
+If the volume does not exist, and the backup does not exist, then Unfetter will create new data from volumes and through user input.
+
 
 # Our Playbooks
 The Ansible directory under the unfetter GitHub repository hosts the Ansible playbooks and roles.  We assume at this point, you are familiar enough with Ansible to know how playbooks, variables and ansible roles work.  
@@ -46,6 +51,8 @@ There are currently 3 types of playbooks that can be called directly from the co
 These playbooks are designed to deploy Unfetter through already created Docker Images.  In the case of Development hosts, it will automatically build, from local source code, the Unfetter Discover stack from scratch.
 
 We are relying on the hosts listed under the [deployed] group in the hosts.ini file to tell ansible WHICH hosts to deploy.  You could deploy all versions of Unfetter on separate virtual machines all at once. deploy.yml takes whatever hosts are in this group and will deploy them.  
+
+
 
 ```ansible-playbook deploy.yml``` will deploy the production version of Unfetter, with UAC turned on, based on the local variables
 
@@ -59,7 +66,9 @@ These playbooks will build the docker images, but will not create and deploy the
 ## Tasks
 Tasks are configuration focused playbooks that perform a specific function or task.  Although the build and deploy playbooks will get Unfetter running, these task playbooks are needed in the management, reconfiguration, or update of Unfetter
 
-```ansible-playbook task-backup-vol-container.yml``` will backup the database and configuration files from the Unfetter containers directly :warning: Unfetter must be running for this to work.
+```ansible-playbook ``` will backup the database and configuration files from the Unfetter containers directly.  The "backup_directory" variable tells ansible where to backup your files.  All backups happen on the host Unfetter is running.  Therefore, if you are remotely managing unfetter by running Ansible from an orchestration system, targeting a remote system, then the backup directory will be on that remote system. ❗️Unfetter must be running for this to work.
+
+
 
 ```ansible-playbook task-prep-remote-host.yml``` will install all the baseline software needed to run Unfetter on a remote using SSH.  
 
