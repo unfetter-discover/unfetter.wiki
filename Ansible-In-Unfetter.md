@@ -60,9 +60,13 @@ These playbooks will build the docker images, but will not create and deploy the
 Tasks are configuration focused playbooks that perform a specific function or task.  Although the build and deploy playbooks will get Unfetter running, these task playbooks are needed in the management, reconfiguration, or update of Unfetter
 
 ```ansible-playbook task-backup-vol-container.yml``` will backup the database and configuration files from the Unfetter containers directly
+
 ```ansible-playbook task-prep-remote-host.yml``` will install all the baseline software needed to run Unfetter on a remote using SSH.  
+
 ```ansible-playbook task-reconfigure-private-vol.yml``` will forcibly recreate the private-vol volume that is used to setup GitHub or GitLab UAC.  It will overwrite the backup files and the docker volumes
+
 ```ansible-playbook task-upgrade*``` will run the scripts necessary to upgrade the backend database or configuration files for running next versions of Unfetter. 
+
 ```ansible-playbook task-push-registry.yml``` will properly tag and PUSH the docker images, created using build-prod.yml, to the Docker registry of choice.  
 
 # Upgrading and Managing Unfetter
