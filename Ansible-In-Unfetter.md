@@ -7,12 +7,12 @@ For Unfetter, we use Ansible Playbooks to make it easier to customize YOUR deplo
 The different types of Unfetter Deployments are discussed on the [Types and Deployments Page](https://github.com/unfetter-discover/unfetter/wiki/Developers-Page).  Ansible knows which deployment type to use based on the host Group Variables, as discussed below.
 
 
-# Variables (https://docs.ansible.com/ansible/2.7/user_guide/playbooks_variables.html)
+# Variables: [Ansible Docs](https://docs.ansible.com/ansible/2.7/user_guide/playbooks_variables.html)
 Ansible variables are used to identify host specific attributes, control how the ansible playbooks build the docker images and containers, and allow for deployment specific configurations.  You will change variables to customize the deployment of Unfetter in your environment
 
 When you download Unfetter, the default variables will build a Production version of Unfetter with UAC using GitHub for OAuth.   These variables are all assigned in the Group Variable files
 
-## Group Variables (https://docs.ansible.com/ansible/2.7/user_guide/intro_inventory.html#group-variables)
+## Group Variables: [Ansible Docs](https://docs.ansible.com/ansible/2.7/user_guide/intro_inventory.html#group-variables)
 Group Vars are variables that apply to a whole "group" of hosts.  Group Variables are loaded from YML files in unfetter/ansible/group_vars.
 
 We split hosts into the groups of development, production, uac, deployed and demo.  A host can live in multiple groups, such as production AND uac.  "development" and "production" groups control the ports that are exposed, whether to use pre-compiled Javascript or run the UI in a debug mode.
@@ -21,7 +21,7 @@ We split hosts into the groups of development, production, uac, deployed and dem
 
 "deployed" is a different group.  Any hosts listed in this group will be the focused hosts of the playbooks.  deploy-dev.yml and build-prod.yml are the only playbooks that ignore the "deployed" group, and are really intended for the developer's use.
 
-## Host Variables (https://docs.ansible.com/ansible/2.7/user_guide/intro_inventory.html#host-variables)
+## Host Variables [Ansible Docs](https://docs.ansible.com/ansible/2.7/user_guide/intro_inventory.html#host-variables)
 Unfetter recommends using Host Variables to OVERRIDE any of the Group Variables, rather than changing the Group Variables.  This is because future versions of Group Vars might change, and you will have merge conflicts.
 
 To customize your deployment, we recommend creating a prod-uac.yml file under a `unfetter/ansible/host_vars` directory under unfetter/ansible.  This file will let you over ride any of the group variables you want.
