@@ -12,7 +12,7 @@ Moving from 0.3.6 to 0.3.7 is the most difficult.  Our ansible build is using a 
 
 WARNING: This upgrade assumes you are building a production version of Unfetter and not development.
 
-## READ THIS BEFORE CONTINUING: [Ansible In Unfetter](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter)
+## :warning: READ THIS BEFORE CONTINUING: [Ansible In Unfetter](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter)
 To move from 0.3.6 to 0.3.7, please perform the following:
 * Install Ansible
 * Install docker-py.  You can use the Piplock file to manage this
