@@ -15,13 +15,12 @@ WARNING: This upgrade assumes you are building a production version of Unfetter 
 ## :warning: READ THIS BEFORE CONTINUING: [Ansible In Unfetter](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter)
 To move from 0.3.6 to 0.3.7, please perform the following:
 * Install Ansible
-* Install docker-py.  You can use the Piplock file to manage this
-* Read all about what you are getting with ansible in the [Ansible In Unfetter](https://github.com/unfetter-discover/unfetter/wiki/Ansible-In-Unfetter) page
+* Install docker-py.  Leverage Pipenv in the ansible directory if you would like
 * Take a snapshot of your current environment in case things go wrong
-* Go into the Unfetter directory and get the latest version from github
+* Go into the Unfetter directory and get version v0.3.7 from GitHub
 ``` 
 git fetch
-git pull origin master
+git pull origin v0.3.7
 cd ansible
 ```
 * 0.3.6 deployed everything on a local system.  It is assumed that you will continue to run locally.
@@ -40,11 +39,17 @@ ansible-playbook task-backup-vol-container.yml
 ``` 
 ansible-playbook task-upgrade-0.3.7.yml
 ```
-* Move on the upgrading post 0.3.7
+* Move on the upgrading from 0.3.7 to later
 
 # Upgrading from 0.3.7 or later
 * Save your backup files to somewhere in case there is a failure
-* Backup the database
+* Fetch the latest Unfetter
+``` 
+git fetch
+git pull origin master
+cd ansible
+```
+ Backup the database while Unfetter is running.
 ``` 
 ansible-playbook task-backup-vol-container.yml
 ```
@@ -52,5 +57,15 @@ ansible-playbook task-backup-vol-container.yml
 * Perform another backup of the database
 ```
 ansible-playbook task-backup-vol-container.yml
+```
+* Stop Unfetter.  The following commands will remove ALL docker containers and images.  You may need to delete specific containers
+```
+docker stop $(docker ps -a -q)  # Stops all containers
+docker rm $(docker ps -a -q)  # deletes all containers
+docker rmi -f $(docker images -q) # deletes all images. This is not required, but will clean up space
+```
+* Now, run your new version of Unfetter
+```
+ansible-playbook deploy.yml
 ```
 * you should be deployed with the latest version
