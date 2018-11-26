@@ -36,6 +36,7 @@ The override.yml file under group_vars will override the variables whether they 
 * backup_directory - This is the location where you want to store backups of configuration files, database, etc.  This is defaulted to the ansible directory. however, you may wish to store backups somewhere else.
 * api_domain - This is the domain in which you are hosting the API for Unfetter. This is used by the GitHub or GitLab authentication to validate your OAuth2 configuration.  You can read more about GitHub authentication on our [Authentication Wiki Page](https://github.com/unfetter-discover/unfetter/wiki/GitHub-&-Gitlab-UAC-Configuration)
 * ui_domain - This is similar to the api_domain above
+* https_proxy_url - This is the full hostname and port to the proxy server in use by the system where Unfetter will run. Syntax is "http://host:port"
 
 # Where is the data stored?
 Unfetter version 0.3.7 and later uses [Docker named volumes](https://docs.docker.com/storage/volumes/) to store all volatile and customer defined data.  That includes the Mongo data, SSL certs, and any configuration file.  When Unfetter is first started, Ansible will look to see if a named volume exists.  If it does, then it uses the data in the volume.  If the volume does not exist, it will look in the `backup_directory` for the files.  The backups are made with the `task-backup-vol-container.yml`.  That file is explained below.
